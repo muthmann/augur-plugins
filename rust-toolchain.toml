@@ -1,0 +1,4 @@
+[toolchain]
+# Must match augur-rs/rust-toolchain.toml so compiled cdylibs and the host agree.
+channel = "1.95.0"
+components = ["clippy", "rustfmt"]

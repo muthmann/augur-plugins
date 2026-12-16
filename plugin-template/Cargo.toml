@@ -1,0 +1,14 @@
+[package]
+name = "augur-plugin-template"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Template for creating new AugurRS v3 (ABI v7) analysis plugins."
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+augur-plugin-api.workspace = true
+serde_json.workspace = true

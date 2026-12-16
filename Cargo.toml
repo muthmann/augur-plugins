@@ -1,0 +1,19 @@
+[workspace]
+members = [
+  "plugins/imagej-bridge",
+  "plugin-template",
+]
+resolver = "2"
+
+[workspace.package]
+edition = "2021"
+license = "MIT"
+version = "0.3.0"
+authors = ["Mika Uthmann <muthmann@physik.uni-bielefeld.de>"]
+repository = "https://github.com/muthmann/augur-plugins"
+
+[workspace.dependencies]
+augur-plugin-api = { path = "../augur-rs/augur-plugin-api" }
+crossbeam-channel = "0.5"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
