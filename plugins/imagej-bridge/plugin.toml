@@ -3,5 +3,9 @@ name = "ImageJ Bridge"
 version = "0.3.0"
 description = "Streams accumulated preview frames over TCP to ImageJ / Fiji via AugurBridge_.jar."
 domain = "general"
-min_augur_version = "2.2.1"
+min_augur_version = "3.0.0"
 library = "augur_plugin_imagej_bridge"
+
+[update]
+github_repo = "muthmann/augur-plugins"
+asset_prefix = "augur_plugin_imagej_bridge"

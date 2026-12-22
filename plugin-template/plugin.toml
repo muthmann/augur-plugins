@@ -1,7 +1,0 @@
-id = "org.example.my-plugin"
-name = "My Plugin"
-version = "0.3.0"
-description = "Template for creating a runtime-loaded AugurRS v3 plugin."
-domain = "general"
-min_augur_version = "2.2.1"
-library = "augur_plugin_template"

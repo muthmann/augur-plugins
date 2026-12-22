@@ -1,0 +1,104 @@
+name: Plugins
+
+# Every push and pull request builds, tests and packages all plugins.
+# A `vX.Y.Z` tag also publishes them in the layout Augur's updater reads:
+# https://github.com/muthmann/augur-rs/blob/main/docs/features/plugin-auto-update.md
+# Publish nothing else as a GitHub release here: Augur always reads the latest one.
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: plugins-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref_type != 'tag' }}
+
+env:
+  CARGO_TERM_COLOR: always
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    name: ${{ matrix.platform }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: linux-x86_64
+            os: ubuntu-22.04
+          - platform: macos-universal
+            os: macos-latest
+          - platform: windows-x86_64
+            os: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions-rust-lang/setup-rust-toolchain@v1
+
+      - name: Check manifests
+        env:
+          TAG: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
+        run: ./scripts/package-release.sh check "$TAG"
+
+      - name: Lint
+        if: matrix.platform == 'linux-x86_64'
+        run: |
+          cargo fmt --all --check
+          cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: Test
+        run: cargo test --workspace
+
+      - name: Install macOS targets
+        if: matrix.platform == 'macos-universal'
+        run: rustup target add aarch64-apple-darwin x86_64-apple-darwin
+
+      - name: Build libraries
+        run: ./scripts/package-release.sh libraries "${{ matrix.platform }}"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: libraries-${{ matrix.platform }}
+          path: dist/*
+          if-no-files-found: error
+
+  package:
+    name: Package
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: libraries-*
+          path: dist
+          merge-multiple: true
+
+      - name: Bundle and checksum
+        run: ./scripts/package-release.sh bundle linux-x86_64 macos-universal windows-x86_64
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release
+          path: dist/*
+          if-no-files-found: error
+
+      - name: Publish release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: gh release create "$TAG" dist/* --verify-tag --generate-notes --title "$TAG"
