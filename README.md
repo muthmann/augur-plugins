@@ -1,17 +1,19 @@
 # Augur Plugins
 
-General-purpose plugins for [AugurRS](https://github.com/muthmann/augur-rs), the desktop app for event-based cameras.
+The standard plugins for [AugurRS](https://github.com/muthmann/augur-rs), the desktop app for event-based cameras. AugurRS offers them on its first start.
 
 | Plugin | What it does |
 |---|---|
+| [Hot-Pixel Detection](./plugins/hot-pixels) | Highlights pixels that keep firing and adds them to the camera's pixel mask |
 | [ImageJ Bridge](./plugins/imagej-bridge) | Sends live preview frames to ImageJ or Fiji as an image stack |
 
-All plugins need **AugurRS 3.0 or later** (plugin ABI v7).
-
-> [!NOTE]
-> AugurRS 3.0 is not released yet. The first downloads will appear here together with it, and building from source needs it too.
+All plugins need **AugurRS 3.0 or later**.
 
 ## Install
+
+In AugurRS, choose **Plugins ▸ Add Plugins…**, or run `augur plugins install hot-pixels imagej-bridge`.
+
+To install without a network connection:
 
 1. Download the zip for your system from the [releases page](https://github.com/muthmann/augur-plugins/releases): `macos-universal`, `linux-x86_64`, or `windows-x86_64`.
 2. Unpack it into the plugin folder, so that each plugin has its own subfolder:
@@ -26,6 +28,16 @@ xattr -dr com.apple.quarantine ~/.augur/plugins/imagej-bridge
 ```
 
 **Updates:** use **Plugins ▸ Plugin Manager… ▸ Check Plugin Updates**, or run `augur plugins update`. AugurRS verifies every download against the release's `SHA256SUMS`.
+
+## Use Hot-Pixel Detection
+
+Hot pixels send events all the time, even when nothing moves. The plugin marks them in the preview.
+
+1. Start the preview and point the camera at a calm scene.
+2. Click **Mask detected pixels** on the plugin's card. The pixels appear under **Pixel Mask (DEM)** in the camera settings.
+3. Click **Apply Settings** to switch them off in the camera.
+
+If too many pixels are marked, raise **Threshold**. The camera can mask a limited number of pixels, 64 on the EVK4.
 
 ## Use the ImageJ Bridge
 

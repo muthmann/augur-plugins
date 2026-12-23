@@ -674,7 +674,7 @@ mod tests {
     }
 
     #[test]
-    fn exported_vtable_matches_abi_v7_contract() {
+    fn exported_plugin_can_be_loaded_and_used() {
         let vtable = unsafe { &*augur_plugin_vtable() };
         assert_eq!(vtable.abi_version, PLUGIN_ABI_VERSION);
         assert_eq!(vtable.vtable_size, size_of::<PluginVTable>());
