@@ -26,7 +26,9 @@ impl Default for Settings {
 }
 
 /// Keeps an exponential moving average of the event count of every pixel. A
-/// pixel is hot while its average is far above the average of the whole frame.
+/// pixel is hot while its average is far above the average of the whole frame
+/// and of the pixels around it. The second condition separates it from moving
+/// objects, which make neighboring pixels fire together.
 #[derive(Debug, Default)]
 pub struct Detector {
     pub settings: Settings,
@@ -66,7 +68,12 @@ impl Detector {
             self.averages
                 .iter()
                 .enumerate()
-                .filter(|(_, average)| **average >= threshold)
+                .filter(|&(index, &average)| {
+                    average >= threshold
+                        && average
+                            >= self.settings.threshold_factor
+                                * second_busiest_neighbor(&self.averages, width, index)
+                })
                 .map(|(index, _)| ((index % width) as u16, (index / width) as u16)),
         );
     }
@@ -75,6 +82,32 @@ impl Detector {
         self.averages.clear();
         self.detected.clear();
     }
+}
+
+/// The second-highest average among the up to eight pixels around `index`.
+///
+/// The highest is ignored so that two hot pixels side by side are still found.
+fn second_busiest_neighbor(averages: &[f32], width: usize, index: usize) -> f32 {
+    let (x, y) = (index % width, index / width);
+    let (mut highest, mut second) = (0.0_f32, 0.0_f32);
+    for row in y.saturating_sub(1)..=(y + 1).min((averages.len() - 1) / width) {
+        for column in x.saturating_sub(1)..=(x + 1).min(width - 1) {
+            let neighbor = row * width + column;
+            if neighbor == index {
+                continue;
+            }
+            let Some(&average) = averages.get(neighbor) else {
+                continue;
+            };
+            if average > highest {
+                second = highest;
+                highest = average;
+            } else if average > second {
+                second = average;
+            }
+        }
+    }
+    second
 }
 
 #[cfg(test)]
@@ -117,6 +150,38 @@ mod tests {
             detector.process(4, &[8; 16]);
         }
         assert!(detector.detected().is_empty());
+    }
+
+    /// Event counts of an otherwise silent 32x32 frame.
+    fn frame(active: impl IntoIterator<Item = (usize, usize)>) -> Vec<u16> {
+        let mut counts = vec![0; 32 * 32];
+        for (x, y) in active {
+            counts[y * 32 + x] = 40;
+        }
+        counts
+    }
+
+    #[test]
+    fn ignores_an_object_in_front_of_a_silent_background() {
+        let mut detector = Detector::default();
+        let object = (10..16).flat_map(|y| (10..16).map(move |x| (x, y)));
+        for _ in 0..32 {
+            detector.process(32, &frame(object.clone()));
+        }
+        assert!(detector.detected().is_empty());
+    }
+
+    #[test]
+    fn finds_hot_pixels_next_to_each_other_and_in_the_corners() {
+        let hot = [(0, 0), (31, 0), (20, 7), (21, 7), (31, 31)];
+        let mut detector = Detector::default();
+        for _ in 0..32 {
+            detector.process(32, &frame(hot));
+        }
+        assert_eq!(detector.detected().len(), hot.len());
+        for (x, y) in hot {
+            assert!(detector.detected().contains(&(x as u16, y as u16)));
+        }
     }
 
     #[test]

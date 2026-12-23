@@ -141,7 +141,7 @@ impl Plugin for HotPixelPlugin {
                         label: "Threshold".into(),
                         tooltip: Some(
                             "A pixel counts as hot when it fires this many times more often than \
-                             the average pixel."
+                             the average pixel and the pixels around it."
                                 .into(),
                         ),
                         kind: SettingKind::F64Slider {
