@@ -1,6 +1,6 @@
 id = "org.augur.hot-pixels"
 name = "Hot-Pixel Detection"
-version = "0.3.0"
+version = "0.4.0"
 description = "Highlights pixels that fire far more often than the rest and adds them to the camera's pixel mask."
 domain = "general"
 min_augur_version = "3.0.0"

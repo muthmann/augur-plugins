@@ -1,0 +1,17 @@
+[package]
+name = "augur-plugin-event-cameras"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Beta: connects event cameras from iniVation, Prophesee, CenturyArks, IDS and Lucid to AugurRS."
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+augur-plugin-api.workspace = true
+serde_json.workspace = true
+# Pinned: the plugin relies on which settings this version writes to a camera,
+# and when. Check `config.rs` and `catalog.rs` before raising it.
+neuromorphic-drivers = "=0.19.3"

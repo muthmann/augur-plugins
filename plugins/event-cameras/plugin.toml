@@ -1,0 +1,11 @@
+id = "org.augur.event-cameras"
+name = "Event Cameras"
+version = "0.4.0"
+description = "Beta: connects event cameras from iniVation, Prophesee, CenturyArks, IDS and Lucid. Not yet tested with real cameras."
+domain = "general"
+min_augur_version = "3.1.0"
+library = "augur_plugin_event_cameras"
+
+[update]
+github_repo = "muthmann/augur-plugins"
+asset_prefix = "augur_plugin_event_cameras"
