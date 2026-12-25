@@ -1,6 +1,6 @@
 id = "org.augur.event-cameras"
 name = "Event Cameras"
-version = "0.3.0"
+version = "0.4.0"
 description = "Beta: connects event cameras from iniVation, Prophesee, CenturyArks, IDS and Lucid. Not yet tested with real cameras."
 domain = "general"
 min_augur_version = "3.1.0"

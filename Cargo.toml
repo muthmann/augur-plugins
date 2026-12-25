@@ -7,11 +7,11 @@ resolver = "2"
 [workspace.package]
 edition = "2021"
 license = "MIT"
-version = "0.3.0"
+version = "0.4.0"
 authors = ["Mika Uthmann <muthmann@physik.uni-bielefeld.de>"]
 repository = "https://github.com/muthmann/augur-plugins"
 
 [workspace.dependencies]
-augur-plugin-api = { git = "https://github.com/muthmann/augur-rs.git", tag = "v3.0.0" }
+augur-plugin-api = { git = "https://github.com/muthmann/augur-rs.git", rev = "e5b5ed6f76558bed5356eee7488d4bb2a6f03b67" }
 crossbeam-channel = "0.5"
 serde_json = "1"

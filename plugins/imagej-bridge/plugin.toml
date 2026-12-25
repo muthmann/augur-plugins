@@ -1,6 +1,6 @@
 id = "org.augur.imagej-bridge"
 name = "ImageJ Bridge"
-version = "0.3.0"
+version = "0.4.0"
 description = "Streams accumulated preview frames over TCP to ImageJ / Fiji via AugurBridge_.jar."
 domain = "general"
 min_augur_version = "3.0.0"

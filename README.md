@@ -79,7 +79,7 @@ All plugins here share one version, because AugurRS compares each installed plug
 
 1. Set the new version in `Cargo.toml` and in every `plugins/*/plugin.toml`.
 2. Run `./scripts/package-release.sh check`.
-3. Push a matching tag, such as `v0.3.0`. The [workflow](./.github/workflows/plugins.yml) builds, checksums, and publishes everything.
+3. Push a matching tag, such as `v0.4.0`. The [workflow](./.github/workflows/plugins.yml) builds, checksums, and publishes everything.
 
 ## License
 
