@@ -4,10 +4,11 @@ The standard plugins for [AugurRS](https://github.com/muthmann/augur-rs), the de
 
 | Plugin | What it does |
 |---|---|
+| [Event Cameras](./plugins/event-cameras) | **Beta.** Connects cameras from iniVation, Prophesee, CenturyArks, IDS, and Lucid |
 | [Hot-Pixel Detection](./plugins/hot-pixels) | Highlights pixels that keep firing and adds them to the camera's pixel mask |
 | [ImageJ Bridge](./plugins/imagej-bridge) | Sends live preview frames to ImageJ or Fiji as an image stack |
 
-All plugins need **AugurRS 3.0 or later**.
+All plugins need **AugurRS 3.0 or later**, Event Cameras needs **3.1 or later**.
 
 ## Install
 
@@ -28,6 +29,13 @@ xattr -dr com.apple.quarantine ~/.augur/plugins/imagej-bridge
 ```
 
 **Updates:** use **Plugins ▸ Plugin Manager… ▸ Check Plugin Updates**, or run `augur plugins update`. AugurRS verifies every download against the release's `SHA256SUMS`.
+
+## Use Event Cameras (beta)
+
+1. Plug the camera in. Linux needs a [udev rule](./plugins/event-cameras/README.md#set-up) first.
+2. Choose the camera in the **Camera** menu and start the preview.
+
+The [plugin's page](./plugins/event-cameras/README.md) lists the supported cameras and what each one can do. The plugin is in beta because it has not been tested with real cameras yet. The Prophesee EVK4 needs no plugin: AugurRS supports it directly.
 
 ## Use Hot-Pixel Detection
 
